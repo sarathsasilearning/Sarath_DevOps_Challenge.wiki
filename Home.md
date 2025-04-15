@@ -6,11 +6,11 @@ This document outlines the architecture, infrastructure design, security posture
 
 🌐 Static Web App Architecture
 🔹 Application
-`<html>
- <head><title>Hello World</title></head>
- <body><h1>Hello World!</h1></body>
-</html>
-`
+```<html>``
+ ``<head><title>Hello World</title></head>``
+ ``<body><h1>Hello World!</h1></body>``
+``</html>``
+`````
 🔹 Components Overview
 
 Component | Purpose
@@ -25,3 +25,15 @@ Autoscale Settings | Resilience and performance
 GitHub Actions | CI/CD automation
 Terraform Modules | Infrastructure-as-Code management
 
+________________________________________
+☁️ Infrastructure Design
+🔹 Network & Access Control
+•	Restricted Inbound Access: The web app allows traffic only from Azure Front Door via access restrictions.
+•	HTTPS Enforcement: All traffic via Front Door; HTTP is auto-redirected to HTTPS.
+•	Custom WAF Rules: Azure Front Door’s default policy protects against common web exploits.
+🔹 Scaling & Availability
+•	Auto-scaling:
+o	Scale-Out Rule: +1 instance if CPU or memory > 85% for 5 mins
+o	Scale-In Rule: -1 instance if both < 50% for 10 mins
+•	Front Door Load Balancing ensures global reach and latency optimization.
+________________________________________
