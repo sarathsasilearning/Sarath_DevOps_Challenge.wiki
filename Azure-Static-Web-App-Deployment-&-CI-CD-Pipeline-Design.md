@@ -30,6 +30,7 @@ This document outlines the architecture, infrastructure design, security posture
 ---
 
 ## ☁️ Infrastructure Design
+![infra_deployment_flow](https://github.com/user-attachments/assets/466b798b-1ee4-46dc-ba24-fdbdc92589f0)
 
 ### 🔹 Network & Access Control
 - **Restricted Inbound Access**: The web app allows traffic only from Azure Front Door via access restrictions.
