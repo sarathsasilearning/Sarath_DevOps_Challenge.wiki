@@ -107,26 +107,10 @@ This document outlines the architecture, infrastructure design, security posture
 
 ---
 
-## 📈 Deployment Topology Diagram
+## High level Design
 
-```
-+------------------+      HTTPS      +---------------------+
-|  Internet Users  +---------------> |    Azure Front Door |
-+------------------+                +----------+----------+
-                                              |
-                                              | (Allow Only)
-                                              v
-                                    +---------------------+
-                                    |  Azure Linux Web App |
-                                    +----------+----------+
-                                              |
-                       +----------------------+--------------------+
-                       |                                            |
-              +--------v--------+                         +--------v--------+
-              | Application     |                         | Log Analytics   |
-              | Insights        |                         | Workspace       |
-              +-----------------+                         +-----------------+
-```
+![high_level_design](https://github.com/user-attachments/assets/270d5df0-0998-4845-b1e3-66073d504937)
+
 
 ---
 
