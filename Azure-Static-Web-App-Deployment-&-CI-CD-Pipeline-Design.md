@@ -81,6 +81,8 @@ This document outlines the architecture, infrastructure design, security posture
 ---
 
 ## 🔁 CI/CD Pipeline Design (GitHub Actions)
+![CI_CD_flow](https://github.com/user-attachments/assets/517826ef-5eb6-4354-8a62-ef500632c0df)
+
 
 ### 🔄 Workflows
 
