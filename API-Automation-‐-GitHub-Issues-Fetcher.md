@@ -88,7 +88,7 @@ def fetch_paginated_data(url):
             links = response.links
             url = links.get("next", {}).get("url")
         except requests.RequestException as e:
-            print(f"⚠️ Error: {e}. Retrying in 5 seconds...")
+            print(f" Error: {e}. Retrying in 5 seconds...")
             time.sleep(5)
 
     return all_data
@@ -97,7 +97,7 @@ def fetch_paginated_data(url):
 #### Main Script
 ```python
 if __name__ == "__main__":
-    print("🔍 Fetching GitHub issues...")
+    print("Fetching GitHub issues...")
     issues_url = f"{GITHUB_API_URL}/repos/{REPO}/issues?state=all&per_page=100"
     issues = fetch_paginated_data(issues_url)
 
@@ -105,7 +105,7 @@ if __name__ == "__main__":
     with open(OUTPUT_FILE, "w") as f:
         json.dump(issues, f, indent=2)
 
-    print(f"\n✅ Fetched {len(issues)} issues. Saved to {OUTPUT_FILE}")
+    print(f"\nFetched {len(issues)} issues. Saved to {OUTPUT_FILE}")
 ```
 
 ---
